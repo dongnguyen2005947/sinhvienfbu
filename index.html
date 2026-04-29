@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Cổng Thông Tin Sinh Viên FBU - Nguyễn Duy Đông</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; background-color: #f0f4f8; color: #333; }
+        #login-section { height: 100vh; display: flex; align-items: center; justify-content: center; background: #0054a5; }
+        .login-container { background: white; width: 850px; display: flex; border-radius: 15px; overflow: hidden; box-shadow: 0 15px 35px rgba(0,0,0,0.4); }
+        .login-news { flex: 1.1; background: #fdfdfd; padding: 35px; border-right: 1px solid #eee; }
+        .login-form { flex: 0.9; padding: 45px; display: flex; flex-direction: column; justify-content: center; }
+        input { width: 100%; padding: 12px; margin-bottom: 20px; border: 1px solid #ccc; border-radius: 6px; font-size: 16px; outline: none; }
+        .btn-submit { background: #ff9800; color: white; border: none; padding: 15px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 17px; }
+        #main-portal { display: none; }
+        .header-bar { background: #fff; padding: 10px 25px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #0054a5; position: sticky; top:0; z-index: 100; }
+        .wrapper { display: flex; min-height: calc(100vh - 70px); }
+        .side-menu { width: 260px; background: #fff; border-right: 1px solid #ddd; padding-top: 15px; }
+        .menu-item { padding: 15px 25px; cursor: pointer; border-bottom: 1px solid #f4f4f4; display: flex; align-items: center; color: #333; }
+        .menu-item.active { background: #e3f2fd; color: #0054a5; font-weight: bold; border-right: 4px solid #0054a5; }
+        .content-area { flex: 1; padding: 30px; overflow-y: auto; }
+        .fbu-card { background: #fff; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 25px; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 11px; }
+        th, td { border: 1px solid #dee2e6; padding: 8px; text-align: center; }
+        th { background: #0054a5; color: white; }
+        .semester-row { background: #e9ecef; font-weight: bold; text-align: left; padding-left: 15px; color: #0054a5; border-left: 4px solid #0054a5; }
+        .status-debt { color: #d32f2f; font-weight: bold; }
+        .subject-box { background: #e1f5fe; border-left: 4px solid #03a9f4; padding: 8px; border-radius: 4px; font-size: 11px; text-align: left; margin-bottom: 5px; }
+        .payment-box { background: #fff9c4; border: 2px dashed #fbc02d; padding: 20px; border-radius: 10px; line-height: 1.8; }
+    </style>
+</head>
+<body>
+
+<section id="login-section">
+    <div class="login-container">
+        <div class="login-news">
+            <img src="https://fbu.edu.vn/wp-content/uploads/2021/05/logo-fbu.png" width="180">
+            <h3 style="color: #0054a5; margin-top: 30px;">Thông báo Portal</h3>
+            <p style="font-size: 13px;">• Đã cập nhật kết quả học tập chi tiết 5 học kỳ gần nhất.</p>
+            <p style="font-size: 13px;">• Thông báo nộp học phí kỳ hè (07 môn) bắt đầu từ hôm nay.</p>
+        </div>
+        <div class="login-form">
+            <h2 style="text-align: center; color: #0054a5;">ĐĂNG NHẬP</h2>
+            <input type="text" id="uid" value="2452010183">
+            <input type="password" id="ups" value="120705">
+            <button type="button" class="btn-submit" onclick="
+                if(document.getElementById('uid').value==='2452010183' && document.getElementById('ups').value==='120705'){
+                    document.getElementById('login-section').style.display='none';
+                    document.getElementById('main-portal').style.display='block';
+                }else{alert('Thông tin không chính xác!');}">VÀO HỆ THỐNG</button>
+        </div>
+    </div>
+</section>
+
+<section id="main-portal">
+    <div class="header-bar">
+        <img src="https://fbu.edu.vn/wp-content/uploads/2021/05/logo-fbu.png" width="120">
+        <div style="text-align: right;">
+            <div style="font-weight: bold; color: #0054a5;">NGUYỄN DUY ĐÔNG</div>
+            <div style="font-size: 12px;">2452010183 | Lớp: D.13.22.05</div>
+        </div>
+    </div>
+
+    <div class="wrapper">
+        <div class="side-menu">
+            <div class="menu-item active" onclick="showTab('t1', this)">🏠 Trang chủ</div>
+            <div class="menu-item" onclick="showTab('t2', this)">📊 Kết quả 5 học kỳ</div>
+            <div class="menu-item" onclick="showTab('t3', this)">💳 Học phí (7 Môn)</div>
+            <div class="menu-item" onclick="showTab('t4', this)">📅 Thời khóa biểu hè</div>
+            <div class="menu-item" onclick="location.reload()" style="color:red; margin-top:50px;">🚪 Đăng xuất</div>
+        </div>
+
+        <div class="content-area">
+            <div id="t1" class="tab-content">
+                <div class="fbu-card">
+                    <h3 style="color: #0054a5;">HỒ SƠ SINH VIÊN</h3>
+                    <div style="display: flex; gap: 40px; margin-top: 20px;">
+                        <img src="https://raw.githubusercontent.com/duydongfbu/anh/main/dong.jpg" width="160" style="border-radius: 10px; border: 4px solid #eee;">
+                        <div>
+                            <p><b>Họ tên:</b> Nguyễn Duy Đông</p>
+                            <p><b>MSSV:</b> 2452010183</p>
+                            <p><b>Ngành:</b> Tài chính - Ngân hàng</p>
+                            <p><b>Niên khóa:</b> 2024 - 2028</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="t2" class="tab-content" style="display:none;">
+                <div class="fbu-card">
+                    <h3 style="color: #0054a5;">BẢNG ĐIỂM CHI TIẾT (35 MÔN)</h3>
+                    <table>
+                        <thead><tr><th>STT</th><th>Tên môn học</th><th>TC</th><th>CC</th><th>Thi</th><th>Tổng</th><th>Loại</th></tr></thead>
+                        <tbody>
+                            <tr class="semester-row"><td colspan="7">Học kỳ 1 (2024-2025)</td></tr>
+                            <tr><td>1</td><td>Pháp luật đại cương</td><td>2</td><td>9.0</td><td>6.0</td><td>6.9</td><td>Khá</td></tr>
+                            <tr><td>2</td><td>Triết học Mác-Lênin</td><td>3</td><td>10</td><td>4.5</td><td>6.2</td><td>TB</td></tr>
+                            <tr><td>3</td><td>Tin học đại cương</td><td>3</td><td>10</td><td>8.5</td><td>9.0</td><td>Giỏi</td></tr>
+                            <tr><td>4</td><td>Tiếng Anh 1</td><td>3</td><td>8.0</td><td>7.0</td><td>7.3</td><td>Khá</td></tr>
+                            <tr><td>5</td><td>Kinh tế vi mô</td><td>3</td><td>9.0</td><td>5.5</td><td>6.6</td><td>Khá</td></tr>
+                            <tr><td>6</td><td>GDQP 1</td><td>2</td><td>10</td><td>8.0</td><td>8.6</td><td>Giỏi</td></tr>
+                            <tr><td>7</td><td>Đại số tuyến tính</td><td>3</td><td>7.0</td><td>5.0</td><td>5.6</td><td>TB</td></tr>
+
+                            <tr class="semester-row"><td colspan="7">Học kỳ 2 (2024-2025)</td></tr>
+                            <tr><td>8</td><td>Kinh tế vĩ mô</td><td>3</td><td>9.0</td><td>8.5</td><td>8.6</td><td>Giỏi</td></tr>
+                            <tr><td>9</td><td>Lịch sử Đảng</td><td>2</td><td>10</td><td>8.0</td><td>8.6</td><td>Giỏi</td></tr>
+                            <tr><td>10</td><td>Toán cao cấp 1</td><td>3</td><td>8.0</td><td>4.0</td><td>5.2</td><td>TB</td></tr>
+                            <tr><td>11</td><td>Tiếng Anh 2</td><td>3</td><td>9.0</td><td>7.0</td><td>7.6</td><td>Khá</td></tr>
+                            <tr><td>12</td><td>Tư tưởng Hồ Chí Minh</td><td>2</td><td>10</td><td>7.5</td><td>8.3</td><td>Giỏi</td></tr>
+                            <tr><td>13</td><td>GDQP 2</td><td>2</td><td>9.0</td><td>6.0</td><td>6.9</td><td>Khá</td></tr>
+                            <tr><td>14</td><td>Kỹ năng giao tiếp</td><td>2</td><td>8.5</td><td>8.0</td><td>8.2</td><td>Giỏi</td></tr>
+
+                            <tr class="semester-row"><td colspan="7">Học kỳ 1 (2025-2026)</td></tr>
+                            <tr><td>15</td><td>Nghiệp vụ Ngân hàng 1</td><td>3</td><td>10</td><td>8.0</td><td>8.6</td><td>Giỏi</td></tr>
+                            <tr><td>16</td><td>Phân tích tài chính</td><td>3</td><td>9.0</td><td>7.0</td><td>7.6</td><td>Khá</td></tr>
+                            <tr><td>17</td><td>Thống kê tài chính</td><td>3</td><td>8.0</td><td>5.0</td><td>5.9</td><td>TB</td></tr>
+                            <tr><td>18</td><td>Nguyên lý kế toán</td><td>3</td><td>9.5</td><td>6.5</td><td>7.4</td><td>Khá</td></tr>
+                            <tr><td>19</td><td>Tài chính tiền tệ</td><td>3</td><td>10</td><td>8.5</td><td>9.0</td><td>Giỏi</td></tr>
+                            <tr><td>20</td><td>Xác suất thống kê</td><td>3</td><td>7.5</td><td>4.5</td><td>5.4</td><td>TB</td></tr>
+                            <tr><td>21</td><td>Tiếng Anh chuyên ngành 1</td><td>3</td><td>9.0</td><td>7.5</td><td>8.0</td><td>Giỏi</td></tr>
+
+                            <tr class="semester-row"><td colspan="7">Học kỳ 2 (2025-2026)</td></tr>
+                            <tr><td>22</td><td>Nghiệp vụ Ngân hàng 2</td><td>3</td><td>10</td><td>9.0</td><td>9.3</td><td>XS</td></tr>
+                            <tr><td>23</td><td>Thanh toán quốc tế</td><td>3</td><td>9.0</td><td>8.0</td><td>8.3</td><td>Giỏi</td></tr>
+                            <tr><td>24</td><td>Thị trường tài chính</td><td>3</td><td>9.5</td><td>6.0</td><td>7.1</td><td>Khá</td></tr>
+                            <tr><td>25</td><td>Kế toán ngân hàng</td><td>3</td><td>10</td><td>4.5</td><td>6.2</td><td>TB</td></tr>
+                            <tr><td>26</td><td>Quản trị rủi ro</td><td>3</td><td>9.0</td><td>7.5</td><td>8.0</td><td>Giỏi</td></tr>
+                            <tr><td>27</td><td>Tiếng Anh chuyên ngành 2</td><td>3</td><td>8.0</td><td>6.5</td><td>7.0</td><td>Khá</td></tr>
+                            <tr><td>28</td><td>Đạo đức nghề nghiệp</td><td>2</td><td>10</td><td>8.5</td><td>9.0</td><td>Giỏi</td></tr>
+
+                            <tr class="semester-row"><td colspan="7">Học kỳ Hè (2026)</td></tr>
+                            <tr><td>29</td><td>Thị trường chứng khoán</td><td>3</td><td>-</td><td>-</td><td>-</td><td>Đang học</td></tr>
+                            <tr><td>30</td><td>Marketing Ngân hàng</td><td>3</td><td>-</td><td>-</td><td>-</td><td>Đang học</td></tr>
+                            <tr><td>31</td><td>Thực tập cơ sở</td><td>2</td><td>-</td><td>-</td><td>-</td><td>Đang học</td></tr>
+                            <tr><td>32</td><td>Phân tích kỹ thuật CK</td><td>3</td><td>-</td><td>-</td><td>-</td><td>Đang học</td></tr>
+                            <tr><td>33</td><td>Đầu tư tài chính</td><td>3</td><td>-</td><td>-</td><td>-</td><td>Đang học</td></tr>
+                            <tr><td>34</td><td>Quản lý tài chính cá nhân</td><td>2</td><td>-</td><td>-</td><td>-</td><td>Đang học</td></tr>
+                            <tr><td>35</td><td>Thực hành Ngân hàng ảo</td><td>2</td><td>-</td><td>-</td><td>-</td><td>Đang học</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="t3" class="tab-content" style="display:none;">
+                <div class="fbu-card">
+                    <h3 style="color: #0054a5;">THÔNG BÁO LỆ PHÍ HÈ (07 MÔN - 18 TC)</h3>
+                    <table>
+                        <thead><tr><th>STT</th><th>Mã môn</th><th>Tên môn học</th><th>TC</th><th>Thành tiền</th><th>Trạng thái</th></tr></thead>
+                        <tbody>
+                            <tr><td>1</td><td>TN11</td><td>Thị trường chứng khoán</td><td>3</td><td>3,600,000</td><td class="status-debt">Chưa nộp</td></tr>
+                            <tr><td>2</td><td>TN12</td><td>Marketing Ngân hàng</td><td>3</td><td>3,600,000</td><td class="status-debt">Chưa nộp</td></tr>
+                            <tr><td>3</td><td>TN13</td><td>Thực tập cơ sở</td><td>2</td><td>2,400,000</td><td class="status-debt">Chưa nộp</td></tr>
+                            <tr><td>4</td><td>TN14</td><td>Phân tích kỹ thuật CK</td><td>3</td><td>3,600,000</td><td class="status-debt">Chưa nộp</td></tr>
+                            <tr><td>5</td><td>TN15</td><td>Đầu tư tài chính</td><td>3</td><td>3,600,000</td><td class="status-debt">Chưa nộp</td></tr>
+                            <tr><td>6</td><td>TN16</td><td>Quản lý tài chính cá nhân</td><td>2</td><td>2,400,000</td><td class="status-debt">Chưa nộp</td></tr>
+                            <tr><td>7</td><td>TN17</td><td>Thực hành Ngân hàng ảo</td><td>2</td><td>2,400,000</td><td class="status-debt">Chưa nộp</td></tr>
+                            <tr style="background:#eee; font-weight:bold;">
+                                <td colspan="3">TỔNG TIỀN PHẢI NỘP</td>
+                                <td>18</td>
+                                <td style="color:#d32f2f;">21,600,000 VNĐ</td>
+                                <td class="status-debt">CÒN NỢ</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="payment-box">
+                        <strong>🏦 HƯỚNG DẪN THANH TOÁN (VIETCOMBANK)</strong><br>
+                        • Số tài khoản: <b>DAIHOCTAICHINHNGANHANG2026</b><br>
+                        • Chủ tài khoản: <b>PHAN QUANG TRUONG</b><br>
+                        • Nội dung CK: <span style="color:#d32f2f; font-weight:bold; background:#fff; padding:2px 5px; border:1px solid #ccc;">2452010183 - NGUYEN DUY DONG - NOP HOC PHI KY HE 7 MON</span>
+                        Hạn thanh toán : Trước 01/05/2026, nếu sinh viên đóng muộn hoặc có lý do phải viết đơn nộp lên phòng thời vụ 
+                    </div>
+                </div>
+            </div>
+
+            <div id="t4" class="tab-content" style="display:none;">
+                <div class="fbu-card">
+                    <h3 style="color: #0054a5;">LỊCH HỌC TUẦN TỚI (04/05/2026 - 09/05/2026)</h3>
+                    <table>
+                        <thead>
+                            <tr style="background:#0054a5; color:white;">
+                                <th>Thứ 2 (04/05)</th><th>Thứ 3 (05/05)</th><th>Thứ 4 (06/05)</th><th>Thứ 5 (07/05)</th><th>Thứ 6 (08/05)</th><th>Thứ 7 (09/05)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="height:150px; vertical-align:top;">
+                                <td><div class="subject-box"><b>Thị trường CK</b><br>Tiết 1-3 | P.302</div><div class="subject-box" style="background:#f1f8e9;"><b>GD Thể chất</b><br>Tiết 7-9 | Sân</div></td>
+                                <td><div class="subject-box" style="background:#fff3e0;"><b>Marketing NH</b><br>Tiết 7-9 | P.502</div></td>
+                                <td><div class="subject-box"><b>Tiếng Anh CN</b><br>Tiết 7-9 | ONLINE</div></td>
+                                <td><div class="subject-box" style="background:#fff3e0;"><b>Thực tập CS</b><br>Tiết 7-9 | DN</div></td>
+                                <td><div class="subject-box"><b>Đầu tư tài chính</b><br>Tiết 1-3 | P.401</div></td>
+                                <td><div class="subject-box" style="background:#e8f5e9;"><b>Kỹ năng mềm</b><br>Tiết 7-9 | P.202</div></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    function showTab(id, btn) {
+        // Ẩn toàn bộ tab
+        var tabs = document.getElementsByClassName('tab-content');
+        for (var i = 0; i < tabs.length; i++) { tabs[i].style.display = 'none'; }
+        // Hiện tab được chọn
+        document.getElementById(id).style.display = 'block';
+        // Đổi màu nút menu
+        var btns = document.getElementsByClassName('menu-item');
+        for (var j = 0; j < btns.length; j++) { btns[j].classList.remove('active'); }
+        btn.classList.add('active');
+    }
+</script>
+
+</body>
+</html>
